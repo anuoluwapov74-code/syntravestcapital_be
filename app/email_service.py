@@ -56,10 +56,10 @@ def _base_styles():
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             line-height: 1.6;
-            color: #1a1a2e;
+            color: #021510;
             margin: 0;
             padding: 0;
-            background-color: #f0f2f5;
+            background-color: #eef5f0;
             -webkit-font-smoothing: antialiased;
         }
         .wrapper {
@@ -71,22 +71,20 @@ def _base_styles():
             box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
         .header {
-            background-color: #001a0f;
+            background-color: #021510;
             padding: 32px 40px;
         }
         .header-logo {
-            font-size: 20px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.5px;
+            line-height: 0;
         }
-        .header-logo span {
-            color: #00C9A7;
+        .header-logo img {
+            display: block;
+            border: 0;
         }
         .header-divider {
             width: 40px;
             height: 2px;
-            background-color: #00C9A7;
+            background-color: #5bcba0;
             margin-top: 16px;
         }
         .body-content {
@@ -101,7 +99,7 @@ def _base_styles():
         .heading {
             font-size: 22px;
             font-weight: 600;
-            color: #0a1628;
+            color: #021510;
             margin-bottom: 16px;
             line-height: 1.3;
         }
@@ -138,8 +136,8 @@ def _base_styles():
         .btn {
             display: inline-block;
             padding: 12px 32px;
-            background-color: #00C9A7;
-            color: #001a0f;
+            background-color: #00674f;
+            color: #ffffff;
             text-decoration: none;
             border-radius: 4px;
             font-size: 14px;
@@ -147,8 +145,8 @@ def _base_styles():
             letter-spacing: 0.3px;
         }
         .info-box {
-            background-color: #f0fdf9;
-            border-left: 3px solid #00C9A7;
+            background-color: #effbf0;
+            border-left: 3px solid #00674f;
             padding: 16px 20px;
             margin: 24px 0;
         }
@@ -168,7 +166,7 @@ def _base_styles():
         .code-value {
             font-size: 40px;
             font-weight: 700;
-            color: #00C9A7;
+            color: #00674f;
             letter-spacing: 12px;
             font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
         }
@@ -214,9 +212,14 @@ def _base_styles():
 
 
 def _header_html():
-    return """
-    <div class="header">
-        <div class="header-logo">SYNTRAVEST<span>CAPITALS</span></div>
+    # Alt text is styled so the brand name still shows when images are blocked.
+    logo_url = f"{settings.FRONTEND_URL.rstrip('/')}/static/brand/syntravest-email-logo.png"
+    return f"""
+    <div class="header" style="background-color: #021510;">
+        <div class="header-logo">
+            <img src="{logo_url}" width="240" height="28" alt="SyntraVestCapitals"
+                 style="display:block; border:0; color:#5bcba0; font-size:20px; line-height:28px; font-weight:700; font-family:Arial,Helvetica,sans-serif;">
+        </div>
         <div class="header-divider"></div>
     </div>
     """
@@ -265,7 +268,7 @@ def _social_icons_html(social_links):
         return ""
 
     return f"""
-    <table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 4px -5px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 4px -5px;">
         <tr>{''.join(cells)}</tr>
     </table>
     """
@@ -492,7 +495,7 @@ def _build_custom_email_html(name, email, message, heading="", social_links=None
     if cta_text and cta_url:
         cta_block = f"""
             <div style="text-align: center; margin: 32px 0;">
-                <a href="{escape(cta_url)}" class="btn">{escape(cta_text)}</a>
+                <a href="{escape(cta_url)}" class="btn" style="background-color:#00674f; color:#ffffff;">{escape(cta_text)}</a>
             </div>"""
 
     heading_block = f'<div class="heading">{escape(heading)}</div>' if heading else ""
@@ -515,7 +518,7 @@ def _build_custom_email_html(name, email, message, heading="", social_links=None
                 {cta_block}
                 <div class="text" style="margin-top: 32px; margin-bottom: 0;">
                     Warm regards,<br>
-                    <strong style="color: #0a1628;">The SyntraVestCapitals Team</strong>
+                    <strong style="color: #021510;">The SyntraVestCapitals Team</strong>
                 </div>
             </div>
 
@@ -558,8 +561,8 @@ def send_admin_payment_intent_notification(user, currency, dollar_amount, curren
         <style>
             {_base_styles()}
             .amount-display {{
-                background-color: #f0fdf9;
-                border: 1px solid #99f6e4;
+                background-color: #effbf0;
+                border: 1px solid #adebb3;
                 border-radius: 6px;
                 padding: 24px;
                 text-align: center;
@@ -568,7 +571,7 @@ def send_admin_payment_intent_notification(user, currency, dollar_amount, curren
             .amount-display .amount {{
                 font-size: 32px;
                 font-weight: 700;
-                color: #00A88C;
+                color: #00674f;
             }}
             .amount-display .label {{
                 font-size: 12px;
@@ -580,8 +583,8 @@ def send_admin_payment_intent_notification(user, currency, dollar_amount, curren
             .status-badge {{
                 display: inline-block;
                 padding: 4px 12px;
-                background-color: #f0fdf9;
-                color: #00796B;
+                background-color: #effbf0;
+                color: #00674f;
                 border-radius: 2px;
                 font-size: 11px;
                 font-weight: 600;
@@ -664,7 +667,7 @@ def send_admin_deposit_notification(user, transaction):
         receipt_row = f"""
         <tr>
             <td class="label">Receipt</td>
-            <td class="value"><a href="{transaction.receipt.url}" target="_blank" style="color: #3b82f6; text-decoration: none;">View Receipt</a></td>
+            <td class="value"><a href="{transaction.receipt.url}" target="_blank" style="color: #00674f; text-decoration: none;">View Receipt</a></td>
         </tr>
         """
 
@@ -677,8 +680,8 @@ def send_admin_deposit_notification(user, transaction):
         <style>
             {_base_styles()}
             .amount-display {{
-                background-color: #f0fdf4;
-                border: 1px solid #bbf7d0;
+                background-color: #effbf0;
+                border: 1px solid #adebb3;
                 border-radius: 6px;
                 padding: 24px;
                 text-align: center;
@@ -687,7 +690,7 @@ def send_admin_deposit_notification(user, transaction):
             .amount-display .amount {{
                 font-size: 32px;
                 font-weight: 700;
-                color: #16a34a;
+                color: #00674f;
             }}
             .amount-display .label {{
                 font-size: 12px;
@@ -1046,7 +1049,7 @@ def send_password_reset_email(user, token, uid):
                 </div>
 
                 <div style="text-align: center; margin: 32px 0;">
-                    <a href="{reset_link}" class="btn">Reset Password</a>
+                    <a href="{reset_link}" class="btn" style="background-color:#00674f; color:#ffffff;">Reset Password</a>
                 </div>
 
                 <div class="text" style="font-size: 13px; color: #94a3b8;">
